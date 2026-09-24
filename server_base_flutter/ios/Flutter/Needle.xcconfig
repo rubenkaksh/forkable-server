@@ -1,0 +1,6 @@
+// Statically links Needle 2 (on-device tool-calling model) into the Runner.
+// -force_load keeps the needle_* symbols so Dart can find them through
+// DynamicLibrary.process(). Libraries come from tool/fetch_needle.sh.
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64
+OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited) -force_load $(PROJECT_DIR)/../native/needle/ios-arm64/libneedle.a -lc++
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -force_load $(PROJECT_DIR)/../native/needle/ios-sim-arm64/libneedle.a -lc++

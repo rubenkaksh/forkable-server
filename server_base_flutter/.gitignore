@@ -45,3 +45,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+
+# Needle 2 static libs (fetched by tool/fetch_needle.sh)
+/native/needle/

@@ -1,0 +1,6 @@
+// Statically links Needle 2 (on-device tool-calling model) into the Runner.
+// -force_load keeps the needle_* symbols so Dart can find them through
+// DynamicLibrary.process(). Libraries come from tool/fetch_needle.sh.
+// Needle ships arm64 only, so Intel slices are excluded.
+EXCLUDED_ARCHS = x86_64
+OTHER_LDFLAGS = $(inherited) -force_load $(PROJECT_DIR)/../native/needle/macos-arm64/libneedle.a -lc++
