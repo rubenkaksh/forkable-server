@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:server_base_client/server_base_client.dart';
 
 import 'needle/needle_engine.dart';
@@ -86,7 +87,11 @@ class CommandResolver {
     try {
       reply = parseNeedleReply(await model.complete(text));
     } on Object {
-      return const NotUnderstood("The on-device model couldn't process that.");
+      return kIsWeb
+          ? const NotUnderstood(
+              'The on-device model only runs in the macOS and iOS apps.',
+            )
+          : const NotUnderstood("The on-device model couldn't process that.");
     }
 
     if (reply.callCount == 0) return _notUnderstood;
