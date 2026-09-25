@@ -14,3 +14,18 @@ String requireAuthenticatedUser(Session session) {
   }
   return auth.userIdentifier;
 }
+
+/// Fixed identity for unauthenticated calls in development only.
+const devUserId = 'dev-user';
+
+/// Like [requireAuthenticatedUser], but in the development run mode an
+/// unauthenticated caller acts as [devUserId], so the app is usable without
+/// signing in. Temporary (user request 2026-09-25); staging, production and
+/// tests still require authentication.
+String requireUserOrDevUser(Session session) {
+  if (session.authenticated == null &&
+      session.serverpod.runMode == ServerpodRunMode.development) {
+    return devUserId;
+  }
+  return requireAuthenticatedUser(session);
+}
