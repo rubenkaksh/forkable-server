@@ -1,9 +1,9 @@
 # server_base — Implementation Review vs. Serverpod 4 MVP Backend Template
 
 **Review date:** 2026-09-12
-**Scope:** All phases of `serverpod_4_mvp_backend_template.md` (Phases 0–8) implemented in `workspaces/server_base`.
+**Scope:** All phases of `serverpod_4_mvp_backend_template.md` (Phases 0–8) implemented in `infra/server_base`.
 **Serverpod version:** `4.0.0-rc.2` (latest published RC; plan §43 source-of-truth says follow stable — but stable 4.0 does not yet exist, so RC scaffold docs govern).
-**Repo:** `workspaces/server_base` is its OWN git repo (sandbox `.gitignore` excludes `workspaces/*/`). 10 commits: `bfef435` → `d02a298`.
+**Repo:** `infra/server_base` is its OWN git repo (sandbox `.gitignore` excludes `workspaces/*/`). 10 commits: `bfef435` → `d02a298`.
 
 ---
 

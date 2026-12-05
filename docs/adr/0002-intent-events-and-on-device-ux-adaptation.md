@@ -1,6 +1,6 @@
 # ADR-0002: Intent events and on-device UX adaptation (Layer B)
 
-**Status:** Proposed
+**Status:** Accepted (2026-10-04, rubenk, as written)
 **Date:** 2026-09-24
 **Deciders:** rubenk
 
