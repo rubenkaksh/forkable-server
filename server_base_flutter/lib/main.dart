@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'client.dart';
@@ -73,11 +72,10 @@ class _MyHomePageState extends State<MyHomePage>
         controller: _tabController,
         children: [
           const GreetingsScreen(),
-          // Temporary (2026-09-25): debug builds skip sign-in; the dev server
-          // serves todos to a fixed dev user. Release builds still sign in.
-          kDebugMode
-              ? const TodosScreen()
-              : const SignInScreen(child: TodosScreen()),
+          // Todos require a signed-in user (the server enforces this), so
+          // only this tab is wrapped with SignInScreen, which shows a
+          // sign-in UI until the user authenticates.
+          const SignInScreen(child: TodosScreen()),
         ],
       ),
     );
