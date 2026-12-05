@@ -1,16 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:server_base_client/server_base_client.dart';
 
+import '../features/assistant/command_bar.dart';
+import '../features/assistant/command_resolver.dart';
+import '../features/assistant/needle/needle_engine.dart';
 import '../features/todos/todos_repository.dart';
 
 /// Lists, creates, and completes the signed-in user's todos via
 /// [TodosRepository]. Requires an authenticated session (the server rejects
 /// unauthenticated calls) -- mount this inside a `SignInScreen`.
 class TodosScreen extends StatefulWidget {
-  const TodosScreen({super.key, this.repository = const TodosRepository()});
+  const TodosScreen({
+    super.key,
+    this.repository = const TodosRepository(),
+    this.resolver,
+  });
 
   /// Overridable so tests can substitute a fake without a real server.
   final TodosRepository repository;
+
+  /// Overridable so tests can substitute a fake model; defaults to on-device
+  /// Needle, which touches no FFI until the first command.
+  final CommandResolver? resolver;
 
   @override
   State<TodosScreen> createState() => _TodosScreenState();
@@ -18,6 +29,9 @@ class TodosScreen extends StatefulWidget {
 
 class _TodosScreenState extends State<TodosScreen> {
   final _textEditingController = TextEditingController();
+
+  late final CommandResolver _resolver =
+      widget.resolver ?? CommandResolver(NeedleEngine());
 
   List<Todo>? _todos;
   String? _errorMessage;
@@ -69,6 +83,23 @@ class _TodosScreenState extends State<TodosScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = '$e');
+    }
+  }
+
+  Future<String> _runCommand(RunCommand command) async {
+    switch (command) {
+      case RunAdd(:final title):
+        await widget.repository.create(title);
+        await _loadTodos();
+        return 'Added “$title”';
+      case RunComplete(:final todo):
+        await widget.repository.complete(todo.id!);
+        await _loadTodos();
+        return 'Completed “${todo.title}”';
+      case RunList():
+        await _loadTodos();
+        final open = _todos?.where((t) => !t.isDone).length ?? 0;
+        return open == 1 ? '1 open todo' : '$open open todos';
     }
   }
 
@@ -126,6 +157,12 @@ class _TodosScreenState extends State<TodosScreen> {
                 },
               ),
             },
+          ),
+          const SizedBox(height: 16),
+          CommandBar(
+            resolver: _resolver,
+            todos: () => _todos ?? const [],
+            onRun: _runCommand,
           ),
         ],
       ),

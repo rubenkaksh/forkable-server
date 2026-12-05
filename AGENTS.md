@@ -3,6 +3,14 @@
 This project is a Flutter app (frontend) backed by a Serverpod server (backend). Always build the app's backend with Serverpod.
 Build for multiple users, use Serverpod's built-in authentication, which is already set up in `lib/server.dart`.
 
+## The app
+
+- Multi-user todos app: Serverpod endpoints under `server_base_server/lib/src/features/todos` (create, list, complete); Flutter screen at `server_base_flutter/lib/screens/todos_screen.dart`.
+- On-device command bar at the bottom of the todos screen: free text is resolved by the Needle 2 model (Cactus Compute, 14 MB, statically linked, called through Dart FFI) into add/complete/list; raw text never leaves the device.
+- Command-bar code lives in `server_base_flutter/lib/features/assistant/`.
+- Before any native iOS/macOS build or the real-engine tests, run `server_base_flutter/tool/fetch_needle.sh` once (downloads pinned, sha256-checked static libs into the gitignored `native/needle/`).
+- Design decision: `docs/adr/0001-on-device-command-resolution-with-needle2-ffi.md`.
+
 The user starts the server and Flutter app with `serverpod start`. There is no need to check if the server is running: make the changes and call the `serverpod` MCP tools as needed. If the server is not running, an informative error message will be received from the MCP server. Then STOP and ask the user to start it. NEVER start the server yourself. The Flutter app is started along with it, or can be launched from the MCP tool `spawn_flutter_app`.
 
 While running, `serverpod start` watches for file changes to run incremental code generation and hot reload both the server and the Flutter app.
@@ -46,5 +54,3 @@ If the user asks you to test the app:
 3. Use `flutter_driver` (`dart` MCP) to navigate through the app
 
 The app is launched from `server_base_flutter/lib/driver.dart`, which starts the Flutter driver extension with text entry emulation turned off so the app stays usable by hand. To let the driver type, set `enableTextEntryEmulation: true` there and `hot_restart` the app.
-
-IMPORTANT: After building the first version of the app, update this AGENTS.md file with information about the app we're building. KEEP the info about the MCP server and the checklist. Remove this paragraph.
