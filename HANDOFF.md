@@ -74,3 +74,11 @@ CI's `flutter` job has format + analyze but **no `flutter test` step**, so the w
 - `serverpod upgrade` refuses when the CLI was installed via `dart pub global`; use `dart pub global activate serverpod_cli <ver>`.
 - `serverpod start` warns about DB schema mismatch after a framework bump; fix with `create-migration --force`.
 - `ScheduleWakeup` is `/loop`-only; do not use it for ad-hoc waiting.
+
+## Tranche 2026-12-05
+
+- Merged to main: Needle Layer A (on-device command bar, ADR-0001, ADR-0002), this handoff and the REVIEW.md update.
+- Held back: the temporary dev-only auth bypass (7a3eac8: unauthenticated todo calls in development run mode, sign-in skipped in debug builds). It stays on `feat/needle-layer-a`; main reverts it. This repo is public, so merging it is an owner decision.
+- Local gates (Flutter 3.47.5): serverpod generate clean, format and analyze clean, server `dart test` 15/15, `flutter test` 42 passed, 3 skipped.
+- A fresh worktree needs the gitignored `server_base_server/config/passwords.yaml`, otherwise `dart test` exits 1 with no message.
+- Not committed, still only in the local checkout: `docs/sessions/2026-09-25.md` (the focus guard blocked creating the directory), `learn/` and the template copy (deliberately untracked), Xcode SwiftPM files, build and graph output.
